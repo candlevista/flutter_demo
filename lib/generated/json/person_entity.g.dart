@@ -1,28 +1,28 @@
 import 'package:flutter_demo/generated/json/base/json_convert_content.dart';
-import 'package:flutter_demo/model/test1_entity.dart';
+import 'package:flutter_demo/models/person_entity.dart';
 
-Test1Entity $Test1EntityFromJson(Map<String, dynamic> json) {
-	final Test1Entity test1Entity = Test1Entity();
+PersonEntity $PersonEntityFromJson(Map<String, dynamic> json) {
+	final PersonEntity personEntity = PersonEntity();
 	final String? name = jsonConvert.convert<String>(json['name']);
 	if (name != null) {
-		test1Entity.name = name;
+		personEntity.name = name;
 	}
 	final String? email = jsonConvert.convert<String>(json['email']);
 	if (email != null) {
-		test1Entity.email = email;
+		personEntity.email = email;
 	}
-	final Test1Mother? mother = jsonConvert.convert<Test1Mother>(json['mother']);
+	final PersonMother? mother = jsonConvert.convert<PersonMother>(json['mother']);
 	if (mother != null) {
-		test1Entity.mother = mother;
+		personEntity.mother = mother;
 	}
-	final List<Test1Friends>? friends = jsonConvert.convertListNotNull<Test1Friends>(json['friends']);
+	final List<PersonFriends>? friends = jsonConvert.convertListNotNull<PersonFriends>(json['friends']);
 	if (friends != null) {
-		test1Entity.friends = friends;
+		personEntity.friends = friends;
 	}
-	return test1Entity;
+	return personEntity;
 }
 
-Map<String, dynamic> $Test1EntityToJson(Test1Entity entity) {
+Map<String, dynamic> $PersonEntityToJson(PersonEntity entity) {
 	final Map<String, dynamic> data = <String, dynamic>{};
 	data['name'] = entity.name;
 	data['email'] = entity.email;
@@ -31,40 +31,40 @@ Map<String, dynamic> $Test1EntityToJson(Test1Entity entity) {
 	return data;
 }
 
-Test1Mother $Test1MotherFromJson(Map<String, dynamic> json) {
-	final Test1Mother test1Mother = Test1Mother();
+PersonMother $PersonMotherFromJson(Map<String, dynamic> json) {
+	final PersonMother personMother = PersonMother();
 	final String? name = jsonConvert.convert<String>(json['name']);
 	if (name != null) {
-		test1Mother.name = name;
+		personMother.name = name;
 	}
 	final String? email = jsonConvert.convert<String>(json['email']);
 	if (email != null) {
-		test1Mother.email = email;
+		personMother.email = email;
 	}
-	return test1Mother;
+	return personMother;
 }
 
-Map<String, dynamic> $Test1MotherToJson(Test1Mother entity) {
+Map<String, dynamic> $PersonMotherToJson(PersonMother entity) {
 	final Map<String, dynamic> data = <String, dynamic>{};
 	data['name'] = entity.name;
 	data['email'] = entity.email;
 	return data;
 }
 
-Test1Friends $Test1FriendsFromJson(Map<String, dynamic> json) {
-	final Test1Friends test1Friends = Test1Friends();
+PersonFriends $PersonFriendsFromJson(Map<String, dynamic> json) {
+	final PersonFriends personFriends = PersonFriends();
 	final String? name = jsonConvert.convert<String>(json['name']);
 	if (name != null) {
-		test1Friends.name = name;
+		personFriends.name = name;
 	}
 	final String? email = jsonConvert.convert<String>(json['email']);
 	if (email != null) {
-		test1Friends.email = email;
+		personFriends.email = email;
 	}
-	return test1Friends;
+	return personFriends;
 }
 
-Map<String, dynamic> $Test1FriendsToJson(Test1Friends entity) {
+Map<String, dynamic> $PersonFriendsToJson(PersonFriends entity) {
 	final Map<String, dynamic> data = <String, dynamic>{};
 	data['name'] = entity.name;
 	data['email'] = entity.email;
