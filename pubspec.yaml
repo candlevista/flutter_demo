@@ -70,6 +70,7 @@ flutter:
   assets:
     - images/icon_safe_control_warn.png
     - images/default_house_img.png
+    - jsons/house_list.json
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
