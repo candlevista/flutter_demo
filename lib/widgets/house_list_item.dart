@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_demo/models/house_item_entity.dart';
 
+import '../generated/r.dart';
+
 class HouseListItem extends StatefulWidget {
   HouseListItem({Key? key, required this.model}) : super(key: key);
 
@@ -105,7 +107,7 @@ class _HouseListItemState extends State<HouseListItem> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset('images/icon_focus_decline.png'),
+              Image.asset(R.imagesIconFocusDecline),
               Text(
                 widget.model.recommendReasons,
                 style: TextStyle(color: Color(0xFF418370), fontSize: 10),
@@ -126,7 +128,7 @@ class _HouseListItemState extends State<HouseListItem> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset('images/icon_focus_decline.png'),
+              Image.asset(R.imagesIconFocusDecline),
               Text(
                 widget.model.attributes.showTags,
                 style: TextStyle(color: Color(0xFF418370), fontSize: 10),
@@ -261,9 +263,9 @@ class _HouseListItemState extends State<HouseListItem> {
         imageUrl: widget.model.imageUrl,
         fit: BoxFit.cover,
         placeholder: (context, str) =>
-            Image.asset('images/default_house_img.png', fit: BoxFit.cover),
+            Image.asset(R.imagesDefaultHouseImg, fit: BoxFit.cover),
         errorWidget: (context, str, id) =>
-            Image.asset('images/default_house_img.png', fit: BoxFit.cover),
+            Image.asset(R.imagesDefaultHouseImg, fit: BoxFit.cover),
       ),
     );
   }

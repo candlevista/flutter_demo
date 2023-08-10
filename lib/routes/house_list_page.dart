@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_demo/models/house_item_entity.dart';
 import 'package:flutter_demo/widgets/house_list_item.dart';
 
+import '../generated/r.dart';
+
 class HouseListPage extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _HouseListPageState();
@@ -24,7 +26,7 @@ class _HouseListPageState extends State<HouseListPage> {
 
   void initDatas() async {
     Map<String, dynamic> map =
-        jsonDecode(await rootBundle.loadString("jsons/house_list.json"));
+        jsonDecode(await rootBundle.loadString(R.jsonsHouseList));
     if (map["success"] == true) {
       List datas = map["data"]["esfs"]["data"];
       List<HouseItemEntity> models =
@@ -47,7 +49,7 @@ class _HouseListPageState extends State<HouseListPage> {
             RefreshIndicator(
               onRefresh: () async {
                 Map<String, dynamic> map = jsonDecode(
-                    await rootBundle.loadString("jsons/house_list.json"));
+                    await rootBundle.loadString(R.jsonsHouseList));
                 if (map["success"] == true) {
                   List datas = map["data"]["esfs"]["data"];
                   List<HouseItemEntity> models =
@@ -98,8 +100,8 @@ class _HouseListPageState extends State<HouseListPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Image.asset(focus
-                          ? 'images/icon_focus_red_heart.png'
-                          : 'images/map_focus_icon.png'),
+                          ? R.imagesIconFocusRedHeart
+                          : R.imagesMapFocusIcon),
                       Text(
                         '关注',
                         style:
