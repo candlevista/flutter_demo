@@ -134,6 +134,7 @@ class HouseItemEntity {
 @JsonSerializable()
 class HouseItemAttributes {
 
+	late String showTags = "";
 
 	HouseItemAttributes();
 

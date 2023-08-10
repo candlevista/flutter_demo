@@ -583,10 +583,15 @@ Map<String, dynamic> $HouseItemEntityToJson(HouseItemEntity entity) {
 
 HouseItemAttributes $HouseItemAttributesFromJson(Map<String, dynamic> json) {
 	final HouseItemAttributes houseItemAttributes = HouseItemAttributes();
+	final String? showTags = jsonConvert.convert<String>(json['showTags']);
+	if (showTags != null) {
+		houseItemAttributes.showTags = showTags;
+	}
 	return houseItemAttributes;
 }
 
 Map<String, dynamic> $HouseItemAttributesToJson(HouseItemAttributes entity) {
 	final Map<String, dynamic> data = <String, dynamic>{};
+	data['showTags'] = entity.showTags;
 	return data;
 }

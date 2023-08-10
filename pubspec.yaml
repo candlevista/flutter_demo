@@ -18,6 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
+  # Dart SDK的版本号
   sdk: ">=2.16.2 <3.0.0"
 
 # Dependencies specify other packages that your package needs in order to work.
@@ -40,7 +41,6 @@ dependencies:
   dio: ^5.3.0
   path_provider: ^2.0.15
   shared_preferences: ^2.2.0
-  json_annotation: ^4.8.1
   cached_network_image: ^3.2.3
 
 dev_dependencies:
@@ -53,8 +53,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^1.0.0
-  json_serializable: ^6.7.1
-  build_runner: ^2.4.6
+  json_serializable: ^6.6.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -68,9 +67,12 @@ flutter:
   uses-material-design: true
 
   assets:
-    - images/icon_safe_control_warn.png
+    - jsons/
     - images/default_house_img.png
-    - jsons/house_list.json
+    - images/icon_focus_decline.png
+    - images/map_focus_icon.png
+    - images/icon_focus_red_heart.png
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

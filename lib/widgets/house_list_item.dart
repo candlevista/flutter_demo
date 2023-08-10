@@ -12,27 +12,150 @@ class HouseListItem extends StatefulWidget {
 }
 
 class _HouseListItemState extends State<HouseListItem> {
-  List<String> infos = [];
+  List<Widget> infos = [];
+  List<Widget> tags = [];
 
   @override
   void initState() {
+    setupInfos();
+    setupTags();
+    super.initState();
+  }
+
+  void setupInfos() {
     if (widget.model.room > 0 || widget.model.parlor > 0) {
-      infos.add(widget.model.room.toString() +
+      String text = widget.model.room.toString() +
           '室' +
           widget.model.parlor.toString() +
-          '厅');
+          '厅';
+      infos.add(
+          Text(text, style: TextStyle(fontSize: 12, color: Color(0xFF333333))));
     }
     if (widget.model.buildingArea > 0) {
-      infos.add(widget.model.buildingArea.toString() + '㎡');
+      if (infos.length > 0) {
+        infos.add(SizedBox(
+          width: 0.5,
+          height: 7,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: Color(0xFFD4D4D4)),
+          ),
+        ));
+      }
+      String text = widget.model.buildingArea.toString() + '㎡';
+      infos.add(
+          Text(text, style: TextStyle(fontSize: 12, color: Color(0xFF333333))));
     }
     if (!widget.model.orientation.isEmpty) {
-      infos.add(widget.model.orientation);
+      if (infos.length > 0) {
+        infos.add(SizedBox(
+          width: 0.5,
+          height: 7,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: Color(0xFFD4D4D4)),
+          ),
+        ));
+      }
+      infos.add(Text(widget.model.orientation,
+          style: TextStyle(fontSize: 12, color: Color(0xFF333333))));
     }
     if (!widget.model.comName.isEmpty) {
-      infos.add(widget.model.comName);
+      if (infos.length > 0) {
+        infos.add(SizedBox(
+          width: 0.5,
+          height: 7,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: Color(0xFFD4D4D4)),
+          ),
+        ));
+      }
+      infos.add(Text(widget.model.comName,
+          style: TextStyle(fontSize: 12, color: Color(0xFF333333))));
+    }
+  }
+
+  void setupTags() {
+    List<Color> colors = [Color(0xFFFE712D), Color(0xFFFF2C3E)];
+
+    if (widget.model.starHouseNew || widget.model.starHouse) {
+      Widget view = ClipRRect(
+        child: Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(gradient: LinearGradient(colors: colors)),
+          width: 50,
+          height: 15,
+          child: Text(
+            '必卖好房',
+            style: TextStyle(
+                color: Color(0xffffffff),
+                fontSize: 10,
+                fontWeight: FontWeight.bold),
+          ),
+        ),
+        borderRadius: BorderRadius.circular(2),
+      );
+      tags.add(view);
     }
 
-    super.initState();
+    if (widget.model.recommendReasons.length > 0) {
+      Widget view = ClipRRect(
+        borderRadius: BorderRadius.circular(2),
+        child: Container(
+          color: Color(0xFFE9F6F2),
+          padding: EdgeInsets.fromLTRB(5, 0, 5, 0),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset('images/icon_focus_decline.png'),
+              Text(
+                widget.model.recommendReasons,
+                style: TextStyle(color: Color(0xFF418370), fontSize: 10),
+              ),
+            ],
+          ),
+        ),
+      );
+      tags.add(view);
+    }
+
+    if (widget.model.attributes.showTags.length > 0) {
+      Widget view = ClipRRect(
+        borderRadius: BorderRadius.circular(2),
+        child: Container(
+          color: Color(0xFFE9F6F2),
+          padding: EdgeInsets.fromLTRB(5, 0, 5, 0),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset('images/icon_focus_decline.png'),
+              Text(
+                widget.model.attributes.showTags,
+                style: TextStyle(color: Color(0xFF418370), fontSize: 10),
+              ),
+            ],
+          ),
+        ),
+      );
+      tags.add(view);
+    }
+
+    if (widget.model.tags.length > 0) {
+      List<String> strs = widget.model.tags.split('@');
+      strs.removeLast();
+      List<Widget> views = strs.map((e) {
+        return Container(
+          decoration: BoxDecoration(
+              color: Color(0xFFffffff),
+              borderRadius: BorderRadius.circular(2),
+              border: Border.all(color: Color(0xFFD4D4D4), width: 0.5)),
+          padding: EdgeInsets.fromLTRB(5, 0, 5, 0),
+          child: Text(
+            e,
+            style: TextStyle(color: Color(0xFF418370), fontSize: 10),
+          ),
+        );
+      }).toList();
+      tags.addAll(views);
+    }
   }
 
   @override
@@ -44,24 +167,13 @@ class _HouseListItemState extends State<HouseListItem> {
       ),
       padding: EdgeInsets.all(10),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: CachedNetworkImage(
-            width: 109,
-            height: 109,
-            imageUrl: widget.model.imageUrl,
-            fit: BoxFit.cover,
-            placeholder: (context, str) =>
-                Image.asset('images/default_house_img.png', fit: BoxFit.cover),
-            errorWidget: (context, str, id) =>
-                Image.asset('images/default_house_img.png', fit: BoxFit.cover),
-          ),
-        ),
+        _image(),
         SizedBox(
           width: 10,
         ),
         Expanded(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 标题
@@ -75,47 +187,84 @@ class _HouseListItemState extends State<HouseListItem> {
                     fontWeight: FontWeight.bold),
               ),
               // 标签
-              Row(
-                children: infos
-                    .map((e) => Text(
-                          e,
-                          style:
-                              TextStyle(fontSize: 12, color: Color(0xFF333333))
-                        ))
-                    .toList()
+              Container(
+                decoration: BoxDecoration(),
+                padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
+                clipBehavior: Clip.hardEdge,
+                height: 19,
+                child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 5,
+                    children: infos),
               ),
               // 距离地铁
-              Text(
-                widget.model.nearbyTraffic,
-                style: TextStyle(fontSize: 12, color: Color(0xFF999999)),
+              Visibility(
+                visible: widget.model.nearbyTraffic.length > 0,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
+                  child: Text(
+                    widget.model.nearbyTraffic,
+                    style: TextStyle(fontSize: 12, color: Color(0xFF999999)),
+                  ),
+                ),
               ),
               // 价格
-              Text.rich(
-                TextSpan(
-                  text: '参考价',
-                  style: TextStyle(fontSize: 11, color: Color(0xFFE03236)),
-                  children: [
-                    TextSpan(
-                      text: widget.model.salePrice.toString(),
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: Color(0xFFE03236),
-                          fontWeight: FontWeight.bold),
-                    ),
-                    TextSpan(
-                      text: '万',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: Color(0xFFE03236),
+              Padding(
+                padding: EdgeInsets.fromLTRB(0, 4, 0, 0),
+                child: Text.rich(
+                  TextSpan(
+                    text: '参考价',
+                    style: TextStyle(fontSize: 11, color: Color(0xFFE03236), textBaseline: TextBaseline.ideographic),
+                    children: [
+                      TextSpan(
+                        text: widget.model.salePrice.toString(),
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Color(0xFFE03236),
+                            fontWeight: FontWeight.bold),
                       ),
-                    ),
-                  ],
+                      TextSpan(
+                        text: '万',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFFE03236),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.fromLTRB(0, 3, 0, 0),
+                decoration: BoxDecoration(),
+                clipBehavior: Clip.hardEdge,
+                height: null,
+                child: Wrap(
+                  spacing: 5,
+                  runSpacing: 5,
+                  children: tags,
                 ),
               ),
             ],
           ),
         ),
       ]),
+    );
+  }
+
+  Widget _image() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(4),
+      child: CachedNetworkImage(
+        width: 109,
+        height: 109,
+        imageUrl: widget.model.imageUrl,
+        fit: BoxFit.cover,
+        placeholder: (context, str) =>
+            Image.asset('images/default_house_img.png', fit: BoxFit.cover),
+        errorWidget: (context, str, id) =>
+            Image.asset('images/default_house_img.png', fit: BoxFit.cover),
+      ),
     );
   }
 }

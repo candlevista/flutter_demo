@@ -12,13 +12,26 @@ class MyHomePage extends StatelessWidget {
         title: Text(title),
       ),
       body: ListView(
-        itemExtent: 44,
         children: [
-          ListTile(
-            title: const Text('房源列表1'),
-            onTap: () {
-              Navigator.pushNamed(context, "/house_list");
-            },
+          DecoratedBox(
+            decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: Color(0xffeeeeee)))),
+            child: ListTile(
+              title: const Text('房源列表'),
+              onTap: () {
+                Navigator.pushNamed(context, "/house_list");
+              },
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: Color(0xffeeeeee)))),
+            child: ListTile(
+              title: const Text('表单'),
+              onTap: () {
+                Navigator.pushNamed(context, "/form");
+              },
+            ),
           ),
         ],
       ),

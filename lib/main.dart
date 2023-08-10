@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_demo/routes/form_page.dart';
 import 'package:flutter_demo/routes/home_page.dart';
 import 'package:flutter_demo/routes/house_list_page.dart';
 import 'package:provider/provider.dart';
@@ -21,6 +22,7 @@ class MyApp extends StatelessWidget {
       routes: {
         "/": (BuildContext context) => MyHomePage(title: "flutter demo"),
         "/house_list": (BuildContext context) => HouseListPage(),
+        "/form": (BuildContext context) => FromPage(),
       },
     );
   }
