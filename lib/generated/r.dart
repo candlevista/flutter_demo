@@ -7,5 +7,6 @@ class R {
   static const String imagesIconFocusRedHeart = 'images/icon_focus_red_heart.png';
   static const String imagesMapFocusIcon = 'images/map_focus_icon.png';
   static const String jsonsHouseList = 'jsons/house_list.json';
-
+  static const String imagesCheckDefault = 'images/cs_icon_check_default.png';
+  static const String imagesCheckChoose = 'images/cs_icon_choose.png';
 }

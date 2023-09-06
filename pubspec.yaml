@@ -72,6 +72,8 @@ flutter:
     - images/icon_focus_decline.png
     - images/map_focus_icon.png
     - images/icon_focus_red_heart.png
+    - images/cs_icon_choose.png
+    - images/cs_icon_check_default.png
 
 
   # An image asset can refer to one or more resolution-specific "variants", see
