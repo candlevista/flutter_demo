@@ -37,11 +37,18 @@ dependencies:
   cupertino_icons: ^1.0.2
   english_words: ^4.0.0
   flukit: 3.0.1
+  # 状态管理
   provider: ^6.0.5
+  # 网络库
   dio: ^5.3.0
+  # 文件读写
   path_provider: ^2.0.15
+  # 用户偏好存储
   shared_preferences: ^2.2.0
+  # 图片加载库
   cached_network_image: ^3.2.3
+  # 图片选择
+  image_picker: ^1.0.4
 
 dev_dependencies:
   flutter_test:
@@ -74,6 +81,7 @@ flutter:
     - images/icon_focus_red_heart.png
     - images/cs_icon_choose.png
     - images/cs_icon_check_default.png
+    - images/e_quick_add_file.png
 
 
   # An image asset can refer to one or more resolution-specific "variants", see
