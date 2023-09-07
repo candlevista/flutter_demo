@@ -48,7 +48,8 @@ dependencies:
   # 图片加载库
   cached_network_image: ^3.2.3
   # 图片选择
-  image_picker: ^1.0.4
+  wechat_assets_picker: ^8.4.3
+  wechat_camera_picker: ^4.0.1
 
 dev_dependencies:
   flutter_test:
