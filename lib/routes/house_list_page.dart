@@ -21,7 +21,9 @@ class _HouseListPageState extends State<HouseListPage> {
   @override
   void initState() {
     super.initState();
-    initDatas();
+    Future.delayed(Duration(seconds: 1), () {
+      initDatas();
+    });
   }
 
   void initDatas() async {
@@ -46,10 +48,16 @@ class _HouseListPageState extends State<HouseListPage> {
         backgroundColor: Color(0xfff5f5f5),
         body: Stack(
           children: [
+            if (this.tableData.length == 0)
+              Center(
+                child: CupertinoActivityIndicator(
+                  radius: 20,
+                ),
+              ),
             RefreshIndicator(
               onRefresh: () async {
-                Map<String, dynamic> map = jsonDecode(
-                    await rootBundle.loadString(R.jsonsHouseList));
+                Map<String, dynamic> map =
+                    jsonDecode(await rootBundle.loadString(R.jsonsHouseList));
                 if (map["success"] == true) {
                   List datas = map["data"]["esfs"]["data"];
                   List<HouseItemEntity> models =

@@ -50,6 +50,7 @@ dependencies:
   # 图片选择
   wechat_assets_picker: ^8.4.3
   wechat_camera_picker: ^4.0.1
+  date_format: ^2.0.7
 
 dev_dependencies:
   flutter_test:
@@ -83,6 +84,8 @@ flutter:
     - images/cs_icon_choose.png
     - images/cs_icon_check_default.png
     - images/e_quick_add_file.png
+    - images/close07.png
+    - images/cs_arrow_right.png
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

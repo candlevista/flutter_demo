@@ -10,4 +10,6 @@ class R {
   static const String imagesCheckDefault = 'images/cs_icon_check_default.png';
   static const String imagesCheckChoose = 'images/cs_icon_choose.png';
   static const String imageAddFile = 'images/e_quick_add_file.png';
+  static const String imageClose = 'images/close07.png';
+  static const String imageRightArrow = 'images/cs_arrow_right.png';
 }
